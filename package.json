@@ -1,6 +1,6 @@
 {
   "name": "@refreshjs/puidv7",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Prefixed UUIDv7's in crockford base32 encoding",
   "homepage": "https://github.com/refreshjs/puidv7",
   "repository": {

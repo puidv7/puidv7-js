@@ -4,11 +4,10 @@
 import { validateId, validatePrefix } from "./index";
 import { z } from "zod";
 
-export function puidv7zod(prefix: string, base?: z.ZodType<any>) {
+export function puidv7zod(
+  prefix: string,
+): z.ZodEffects<z.ZodString, string, string> {
   validatePrefix(prefix);
-  if (!base) {
-    base = z.string();
-  }
   return z.string().refine(
     (id: string) => {
       validateId(id, prefix);
