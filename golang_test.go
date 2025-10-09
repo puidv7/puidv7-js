@@ -3,7 +3,11 @@
 
 package puidv7
 
-import "testing"
+import (
+	"regexp"
+	"strings"
+	"testing"
+)
 
 func TestDecodePuidv7(t *testing.T) {
 	tests := []struct {
@@ -159,5 +163,101 @@ func TestEncode(t *testing.T) {
 				t.Errorf("Encode() = %v, want %v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestNew(t *testing.T) {
+	tests := []struct {
+		name    string
+		prefix  string
+		wantErr bool
+	}{
+		{
+			name:    "valid prefix",
+			prefix:  "abc",
+			wantErr: false,
+		},
+		{
+			name:    "another valid prefix",
+			prefix:  "xyz",
+			wantErr: false,
+		},
+		{
+			name:    "invalid prefix with numbers",
+			prefix:  "123",
+			wantErr: true,
+		},
+		{
+			name:    "invalid prefix with uppercase",
+			prefix:  "ABC",
+			wantErr: true,
+		},
+		{
+			name:    "invalid prefix with special chars",
+			prefix:  "a#c",
+			wantErr: true,
+		},
+		{
+			name:    "empty prefix",
+			prefix:  "",
+			wantErr: true,
+		},
+		{
+			name:    "prefix too long",
+			prefix:  "abcd",
+			wantErr: true,
+		},
+		{
+			name:    "prefix too short",
+			prefix:  "ab",
+			wantErr: true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := New(tt.prefix)
+			if (err != nil) != tt.wantErr {
+				t.Errorf("New() error = %v, wantErr %v", err, tt.wantErr)
+				return
+			}
+			if !tt.wantErr {
+				// Check that result matches expected pattern
+				expectedPattern := `^` + tt.prefix + `[0-9a-hj-km-np-tv-z]{26}$`
+				if matched, _ := regexp.MatchString(expectedPattern, got); !matched {
+					t.Errorf("New() = %v, doesn't match expected pattern %v", got, expectedPattern)
+				}
+				// Check that it has the correct prefix
+				if !strings.HasPrefix(got, tt.prefix) {
+					t.Errorf("New() = %v, doesn't have prefix %v", got, tt.prefix)
+				}
+				// Check that we can decode it back to a UUID
+				uuid, err := Decode(got, tt.prefix)
+				if err != nil {
+					t.Errorf("New() generated invalid puidv7 that can't be decoded: %v", err)
+				}
+				// Check that the UUID has the correct format
+				uuidPattern := `^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`
+				if matched, _ := regexp.MatchString(uuidPattern, uuid); !matched {
+					t.Errorf("New() generated UUID %v doesn't match UUIDv7 pattern", uuid)
+				}
+			}
+		})
+	}
+}
+
+func TestNewUniqueness(t *testing.T) {
+	prefix := "tst"
+	generated := make(map[string]bool)
+  // Generate 1000 IDs and check they're all unique
+	for i := 0; i < 1000; i++ {
+		id, err := New(prefix)
+		if err != nil {
+			t.Fatalf("New() failed: %v", err)
+		}
+		if generated[id] {
+			t.Errorf("New() generated duplicate ID: %v", id)
+		}
+		generated[id] = true
 	}
 }

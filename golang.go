@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+
+	"github.com/google/uuid"
 )
 
 const puidv7PrefixPattern = `^[a-z]{3}$`
@@ -72,4 +74,13 @@ func Decode(id string, prefix string) (string, error) {
 		hexStr[20:32],
 	}, "-")
 	return uuidString, nil
+}
+
+// New generates a new UUIDv7 and encodes it with the given prefix
+func New(prefix string) (string, error) {
+	uuidv7, err := uuid.NewV7()
+	if err != nil {
+		return "", err
+	}
+	return Encode(uuidv7.String(), prefix)
 }
