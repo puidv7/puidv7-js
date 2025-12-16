@@ -1,16 +1,16 @@
 {
-  "name": "@refreshjs/puidv7",
-  "version": "1.0.11",
+  "name": "puidv7",
+  "version": "1.0.12",
   "description": "Prefixed UUIDv7's in crockford base32 encoding",
-  "homepage": "https://github.com/refreshjs/puidv7",
+  "homepage": "https://puidv7.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/refreshjs/puidv7.git"
+    "url": "git+https://github.com/puidv7/puidv7-js.git"
   },
   "license": "Apache-2.0",
   "contributors": [
     {
-      "name": "Nadraman",
+      "name": "Nadrama",
       "url": "https://nadrama.com"
     }
   ],

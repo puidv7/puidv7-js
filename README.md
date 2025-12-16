@@ -1,9 +1,12 @@
 # puidv7: Prefixed UUIDv7's
 
-This library helps with generating, encoding, and parsing a **puidv7**.
+A JavaScript library for generating and working with puidv7 (Prefixed UUIDv7) identifiers.
 
-You can continue to store IDs as UUIDv7 in your database, using the included
-Drizzle ORM custom type. There are helpers for converting to/from UUID format.
+puidv7 combines the benefits of UUIDv7 (time-ordered, globally unique) encoded using
+Crockford Base32 for compactness and readability, with a human-readable 3-character prefix.
+
+There are helpers for converting to/from UUID format, and using the included Drizzle ORM
+custom type, you can continue to store IDs as UUIDv7 in your database.
 
 ## What is a puidv7?
 
@@ -16,7 +19,7 @@ It's a prefixed UUIDv7 which:
 
 ## UUIDv7 <> puidv7 conversion example
 
-Check out the online converter at <https://refreshjs.org/puidv7> or step through the following examples...
+Check out the online converter at <https://puidv7.dev> or step through the following examples...
 
 With `acc` prefix:
 
@@ -65,37 +68,6 @@ We aim to use minimal packages but have opted for:
 - Uses the [@scure/base](https://www.npmjs.com/package/@scure/base) package for
   encoding and decoding the UUIDs in crockford base32 format.
 
-## TypeScript & Go support
-
-This is both a TypeScript and Go package.
-
-If you would like to use puidv7 in Go with a
-[github.com/go-playground/validator/v10](https://github.com/go-playground/validator/v10)
-validator:
-
-```go
-func ValidatePuidv7(fl validator.FieldLevel) bool {
-	_, err := puidv7.Decode(fl.Field().String(), "")
-	if err != nil {
-		return false
-	}
-	return true
-}
-func Example() {
-  validate := validator.New(validator.WithRequiredStructEnabled())
-  if err := validate.RegisterValidation("puidv7", ValidatePuidv7); err != nil {
-    fmt.Printf("error registering puidv7 validator: %v\n", err)
-  }
-  if err := validate.Struct(struct {
-    ID    string `validate:"required,puidv7"`
-  }{
-    ID:    "abc06awcb4f5hzmfey7qwt7s8a6q4",
-  }); err != nil {
-    fmt.Printf("validation errors: %+s\n", err)
-  }
-}
-```
-
 ## Further Reading
 
 - Stripe's [Designing APIs for humans: Object IDs](https://dev.to/stripe/designing-apis-for-humans-object-ids-3o5a) article.
@@ -110,3 +82,9 @@ Thank you to [Nadrama.com](https://nadrama.com) for sponsoring this work!
 ## Security
 
 Please reach out to [Nadrama](https://nadrama.com) or [@ryan0x44](https://ryan0x44.com) if you have any security related questions or concerns
+
+## License
+
+puidv7 is licensed under the Apache License, Version 2.0.
+Copyright 2025 Nadrama Pty Ltd.
+See the [LICENSE](./LICENSE) file for details.
