@@ -1,0 +1,19 @@
+# puidv7 <https://puidv7.dev>
+# Copyright The puidv7 Authors
+# SPDX-License-Identifier: Apache-2.0
+
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before proposing a new release, in case it turns out to be
+    # compromised
+    cooldown:
+      default-days: 7
+    # One pull request a week per ecosystem for minor and patch updates, so
+    # merging one doesn't make the rest conflict. Majors each get their own.
+    groups:
+      bun:
+        update-types: [minor, patch]
