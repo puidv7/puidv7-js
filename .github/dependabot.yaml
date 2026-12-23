@@ -12,8 +12,6 @@ updates:
     # compromised
     cooldown:
       default-days: 7
-    # One pull request a week per ecosystem for minor and patch updates, so
-    # merging one doesn't make the rest conflict. Majors each get their own.
     groups:
       bun:
-        update-types: [minor, patch]
+        patterns: ["*"]
